@@ -14,10 +14,9 @@ const DESK_PINS: Array<[number, number, string, string, string, number]> = [
 ]
 
 const PHONE_PINS: Array<[number, number, string, string, string, number]> = [
-  [18, 108, "#F8B500", "Product Designer", "Interview", 0],
-  [150, 146, "#82B3FF", "Frontend Engineer", "Assessment", 1.2],
-  [18, 748, "#62D690", "Platform Engineer", "Offer", 0.6],
-  [168, 792, "#B4B4BC", "UX Engineer", "Applied", 2],
+  [36, 108, "#F8B500", "Product Designer", "Interview", 0],
+  [36, 704, "#62D690", "Platform Engineer", "Offer", 0.6],
+  [148, 752, "#B4B4BC", "UX Engineer", "Applied", 2],
 ]
 
 function Pins({
@@ -84,12 +83,13 @@ export function SignIn({ callbackUrl }: { callbackUrl: string }) {
       </div>
       <div className="si-phone" aria-hidden="true">
         <svg className="arcs" viewBox="0 0 390 844" preserveAspectRatio="none">
-          <path className="arc" d="M40 110 C 60 120, 90 140, 116 152" />
-          <path className="arc" d="M32 688 C 60 710, 120 730, 180 742" />
+          <path className="arc" d="M36 108 C 78 92, 124 96, 160 120" />
+          <path className="arc" d="M36 704 C 72 726, 112 746, 148 752" />
         </svg>
         <Pins pins={PHONE_PINS} width={390} height={844} />
       </div>
-      <section className="sc">
+      <div className="si-stack">
+        <section className="sc">
         <div className="body">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="mk" src="/brand/mark.svg" alt="" />
@@ -132,6 +132,7 @@ export function SignIn({ callbackUrl }: { callbackUrl: string }) {
         <div className="glimpse">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/overview-peek.png" alt="" />
+        </div>
         </div>
       </div>
       <p className="si-caption">

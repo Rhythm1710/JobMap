@@ -8,6 +8,7 @@ import { Icon, Kbd } from "@/components/icon"
 import { useToast } from "@/components/ui/use-toast"
 import { signOutToHome } from "@/utils/authActions"
 import { PIPELINE, syncedLabel, userFirstName, userInitials } from "@/utils/format"
+import { resolveListOrGo } from "@/utils/shortcuts"
 import { disconnectGmailAction, syncGmailAction } from "@/utils/gmail"
 import { GmailStatus, JobStatus } from "@/utils/types"
 import { AddJobForm } from "./add-job-form"
@@ -150,16 +151,8 @@ export default function AppShell({
         window.dispatchEvent(new Event("jobmap-focus-search"))
         return
       }
-      if (pathname === "/jobs" && (event.key === "j" || event.key === "J" || event.key === "k" || event.key === "K")) {
-        event.preventDefault()
-        listRef.current?.(event.key.toLowerCase() === "j" ? "next" : "prev")
-        return
-      }
-      if (event.key === "Enter" && pathname === "/jobs" && event.target === document.body) {
-        listRef.current?.("open")
-        return
-      }
-      if ((event.key === "g" || event.key === "G") && !meta) {
+      const listOrGo = resolveListOrGo({ key: event.key, meta, pathname, chord })
+      if (listOrGo.type === "arm") {
         chord = true
         window.clearTimeout(timer)
         timer = window.setTimeout(() => {
@@ -167,12 +160,22 @@ export default function AppShell({
         }, 800)
         return
       }
-      if (chord && !meta) {
-        const key = event.key.toLowerCase()
-        if (key === "o") router.push("/overview")
-        if (key === "j") router.push("/jobs")
-        if (key === "s") router.push("/stats")
+      if (listOrGo.type === "go") {
         chord = false
+        router.push(listOrGo.href)
+        return
+      }
+      if (listOrGo.type === "drop") {
+        chord = false
+        return
+      }
+      if (listOrGo.type === "move") {
+        event.preventDefault()
+        listRef.current?.(listOrGo.direction)
+        return
+      }
+      if (listOrGo.type === "open" && event.target === document.body) {
+        listRef.current?.("open")
       }
     }
     window.addEventListener("keydown", onKey)
@@ -229,16 +232,34 @@ export default function AppShell({
             <img className="brand-mark" src="/brand/mark.svg" alt="" />
           </Link>
           <nav className="nav" aria-label="Primary">
-            <Link href="/overview" className={screen === "overview" ? "on" : ""} aria-current={screen === "overview" ? "page" : undefined}>
+            <Link
+              href="/overview"
+              className={screen === "overview" ? "on" : ""}
+              aria-current={screen === "overview" ? "page" : undefined}
+              title="Overview"
+              aria-label="Overview"
+            >
               <Icon name="dash" />
               <span className="grow">Overview</span>
             </Link>
-            <Link href="/jobs" className={jobsOn ? "on" : ""} aria-current={jobsOn ? "page" : undefined}>
+            <Link
+              href="/jobs"
+              className={jobsOn ? "on" : ""}
+              aria-current={jobsOn ? "page" : undefined}
+              title="Jobs"
+              aria-label="Jobs"
+            >
               <Icon name="list" />
               <span className="grow">Jobs</span>
               <span className="cnt num">{total}</span>
             </Link>
-            <Link href="/stats" className={screen === "stats" ? "on" : ""} aria-current={screen === "stats" ? "page" : undefined}>
+            <Link
+              href="/stats"
+              className={screen === "stats" ? "on" : ""}
+              aria-current={screen === "stats" ? "page" : undefined}
+              title="Stats"
+              aria-label="Stats"
+            >
               <Icon name="chart" />
               <span className="grow">Stats</span>
             </Link>
@@ -251,6 +272,8 @@ export default function AppShell({
             <button
               className="gcard"
               type="button"
+              title={gmail.connected ? "Gmail connected" : "Gmail not connected"}
+              aria-label={gmail.connected ? "Gmail connected" : "Gmail not connected"}
               onClick={() => (gmail.connected ? sync() : window.location.assign("/api/gmail/connect"))}
             >
               <div className="r1">

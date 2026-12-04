@@ -35,16 +35,14 @@
   --scrim:rgba(9,9,11,.35);
   color-scheme:light;
 }
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box}
 html,body{background:var(--canvas);color:var(--text);font-family:"Inter",system-ui,sans-serif;font-size:13px;line-height:1.45;letter-spacing:-.006em;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss03","calt"}
-body{overflow:hidden}
 .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum","cv11"}
 .mono{font-family:"Geist Mono","IBM Plex Mono",monospace}
 svg.i{flex:none;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round}
 button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 
 /* ---------- shell ---------- */
-.d{width:1440px;height:900px;display:grid;grid-template-columns:232px 1fr;background:var(--canvas);position:relative;overflow:hidden}
 .side{display:flex;flex-direction:column;padding:14px 10px 12px;min-height:0}
 .brand{display:flex;align-items:center;height:32px;padding:0 6px;margin-bottom:14px}
 .brand img{height:26px;display:block}

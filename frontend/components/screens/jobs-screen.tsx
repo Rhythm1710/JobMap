@@ -336,7 +336,8 @@ export function JobsScreen({
         {menu === "phone" ? (
           <>
             <button className="scrim" type="button" aria-label="Close filters" onClick={() => setMenu(null)} />
-            <div className="filter-sheet menu" role="dialog" aria-label="Filters">
+            <div className="filter-sheet menu" role="dialog" aria-modal="true" aria-label="Filters">
+              <div className="sheet-handle" aria-hidden="true" />
               <div className="pal-h">Source</div>
               {["all", ...Object.values(JobSource)].map((value) => (
                 <button
@@ -367,6 +368,9 @@ export function JobsScreen({
                   <span className="grow">{value === "all" ? "All modes" : modeLabel(value)}</span>
                 </button>
               ))}
+              <button className="btn sheet-done" type="button" onClick={() => setMenu(null)}>
+                Done
+              </button>
             </div>
           </>
         ) : null}

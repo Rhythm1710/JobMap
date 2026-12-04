@@ -39,10 +39,10 @@ export default async function OverviewPage() {
             Good {dayPart(now)}, {name}
           </h1>
           <p className="lead desk-only">
-            {longDay(now)} · {plural(interviews, "interview")} in play, {plural(offers, "offer")} to review
+            {longDay(now)} · {plural(interviews, "interview")} in play{offers > 0 ? `, ${plural(offers, "offer")} to review` : ""}
           </p>
           <p className="hint phone-only" style={{ marginTop: 3, fontSize: 13 }}>
-            {plural(interviews, "interview")} in play · {plural(offers, "offer")} to review
+            {plural(interviews, "interview")} in play{offers > 0 ? ` · ${plural(offers, "offer")} to review` : ""}
           </p>
         </div>
       </div>

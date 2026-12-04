@@ -88,13 +88,15 @@ export function AddJobForm({ onCancel }: { onCancel?: () => void }) {
       </div>
       <div className="field">
         <label htmlFor="location">Location</label>
-        <input
-          id="location"
-          className={`in${errors.location ? " err" : ""}`}
-          placeholder="e.g. London, UK"
-          aria-invalid={!!errors.location}
-          {...form.register("location")}
-        />
+        <label className={`in${errors.location ? " err" : ""}`}>
+          <Icon name="pin" size={15} />
+          <input
+            id="location"
+            placeholder="e.g. London, UK"
+            aria-invalid={!!errors.location}
+            {...form.register("location")}
+          />
+        </label>
         <FieldError message={errors.location?.message} />
       </div>
       {phone ? (
@@ -111,13 +113,10 @@ export function AddJobForm({ onCancel }: { onCancel?: () => void }) {
           Applied date
           {phone ? <em>optional</em> : null}
         </label>
-        <input
-          id="appliedAt"
-          type="date"
-          className={`in${errors.appliedAt ? " err" : ""}`}
-          aria-invalid={!!errors.appliedAt}
-          {...form.register("appliedAt")}
-        />
+        <label className={`in${errors.appliedAt ? " err" : ""}`}>
+          <Icon name="cal" size={15} />
+          <input id="appliedAt" type="date" aria-invalid={!!errors.appliedAt} {...form.register("appliedAt")} />
+        </label>
         <FieldError message={errors.appliedAt?.message} />
       </div>
       {phone ? null : (
@@ -255,13 +254,10 @@ function UrlField({
       <label htmlFor="jobUrl">
         Job URL <em>optional</em>
       </label>
-      <input
-        id="jobUrl"
-        className={`in${error ? " err" : ""}`}
-        placeholder="https://"
-        aria-invalid={!!error}
-        {...formless(register, "jobUrl")}
-      />
+      <label className={`in${error ? " err" : ""}`}>
+        <Icon name="link" size={15} />
+        <input id="jobUrl" placeholder="https://" aria-invalid={!!error} {...formless(register, "jobUrl")} />
+      </label>
       <FieldError message={error} />
     </div>
   )

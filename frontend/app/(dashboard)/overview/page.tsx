@@ -61,7 +61,10 @@ export default async function OverviewPage() {
           </div>
           <div className="l">In play</div>
           <div className="v num">{inPlay}</div>
-          <div className="s">Applied, assessment, interview</div>
+          <div className="s">
+            <span className="desk-only">Applied, assessment, interview</span>
+            <span className="phone-only">Applied to interview</span>
+          </div>
         </div>
         <div className="card kpi">
           <div className="track" aria-hidden="true">

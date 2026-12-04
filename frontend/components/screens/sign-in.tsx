@@ -83,7 +83,6 @@ export function SignIn({ callbackUrl }: { callbackUrl: string }) {
       </div>
       <div className="si-phone" aria-hidden="true">
         <svg className="arcs" viewBox="0 0 390 844" preserveAspectRatio="none">
-          <path className="arc" d="M36 108 C 78 92, 124 96, 160 120" />
           <path className="arc" d="M36 704 C 72 726, 112 746, 148 752" />
         </svg>
         <Pins pins={PHONE_PINS} width={390} height={844} />

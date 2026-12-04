@@ -128,8 +128,12 @@ export function JobDetail({ job }: { job: JobType }) {
                 <span>{form.watch("company") || job.company}</span>
                 <span style={{ color: "var(--text-4)" }}>·</span>
                 <Pill status={status} />
-                <span style={{ color: "var(--text-4)" }}>·</span>
-                <SourceLabel source={job.source} />
+                <span className="source-sep" style={{ color: "var(--text-4)" }}>
+                  ·
+                </span>
+                <span className="source-bit">
+                  <SourceLabel source={job.source} />
+                </span>
               </div>
             </div>
             <div className="detail-actions">
@@ -173,10 +177,16 @@ export function JobDetail({ job }: { job: JobType }) {
                 <input className={`in${errors.company ? " err" : ""}`} aria-invalid={!!errors.company} {...form.register("company")} />
               </Field>
               <Field label="Location" error={errors.location?.message}>
-                <input className={`in${errors.location ? " err" : ""}`} aria-invalid={!!errors.location} {...form.register("location")} />
+                <label className={`in${errors.location ? " err" : ""}`}>
+                  <Icon name="pin" size={15} />
+                  <input aria-invalid={!!errors.location} {...form.register("location")} />
+                </label>
               </Field>
               <Field label="Applied date" error={errors.appliedAt?.message}>
-                <input type="date" className={`in${errors.appliedAt ? " err" : ""}`} aria-invalid={!!errors.appliedAt} {...form.register("appliedAt")} />
+                <label className={`in${errors.appliedAt ? " err" : ""}`}>
+                  <Icon name="cal" size={15} />
+                  <input type="date" aria-invalid={!!errors.appliedAt} {...form.register("appliedAt")} />
+                </label>
               </Field>
               <Field label="Status" error={errors.status?.message}>
                 <label className="in sel">
@@ -204,7 +214,10 @@ export function JobDetail({ job }: { job: JobType }) {
                 </label>
               </Field>
               <Field label="Job URL" error={errors.jobUrl?.message} wide>
-                <input className={`in${errors.jobUrl ? " err" : ""}`} placeholder="https://" aria-invalid={!!errors.jobUrl} {...form.register("jobUrl")} />
+                <label className={`in${errors.jobUrl ? " err" : ""}`}>
+                  <Icon name="link" size={15} />
+                  <input placeholder="https://" aria-invalid={!!errors.jobUrl} {...form.register("jobUrl")} />
+                </label>
               </Field>
               <Field label="Notes" wide>
                 <textarea className="in" {...form.register("notes")} />

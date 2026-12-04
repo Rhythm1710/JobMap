@@ -79,7 +79,7 @@ body {
   align-items: flex-end;
   gap: 6px;
 }
-.brand-mark {
+.brand .brand-mark {
   display: none;
 }
 button.gcard,
@@ -185,6 +185,25 @@ label.in input {
 label.in input:focus-visible,
 label.in select:focus-visible {
   outline: none;
+}
+label.in input[type="date"] {
+  font-family: inherit;
+  letter-spacing: inherit;
+  color-scheme: inherit;
+}
+label.in input[type="date"]::-webkit-calendar-picker-indicator {
+  display: none;
+  -webkit-appearance: none;
+}
+label.in input[type="date"]::-webkit-datetime-edit,
+label.in input[type="date"]::-webkit-datetime-edit-fields-wrapper,
+label.in input[type="date"]::-webkit-datetime-edit-text,
+label.in input[type="date"]::-webkit-datetime-edit-month-field,
+label.in input[type="date"]::-webkit-datetime-edit-day-field,
+label.in input[type="date"]::-webkit-datetime-edit-year-field {
+  font-family: inherit;
+  color: inherit;
+  padding: 0;
 }
 textarea.in {
   height: auto;
@@ -460,7 +479,7 @@ a.mi:hover,
   padding: 0 22px;
 }
 .jobs-view {
-  margin: -28px -32px -32px;
+  margin: 0 -32px -32px;
   min-height: calc(100% + 60px);
   display: flex;
   flex-direction: column;
@@ -471,6 +490,10 @@ a.mi:hover,
 }
 .filters .grow-hint {
   margin-left: auto;
+}
+.desk-jobs .filters,
+.desk-jobs .tbl-scroll {
+  padding: 0 32px;
 }
 .tbl-scroll {
   overflow-x: auto;
@@ -783,6 +806,13 @@ a.mi:hover,
 .stats-grid {
   grid-template-columns: 1.7fr 1fr;
 }
+.stats-grid > * {
+  min-width: 0;
+}
+.stats-grid > .card {
+  display: flex;
+  flex-direction: column;
+}
 .stack {
   display: flex;
   flex-direction: column;
@@ -928,6 +958,7 @@ a.mi:hover,
   padding: 14px 18px 16px;
   display: flex;
   gap: 10px;
+  flex: 1;
 }
 .y-axis {
   display: flex;
@@ -1441,10 +1472,10 @@ a.mi:hover,
     justify-content: center;
     padding: 0;
   }
-  .brand-word {
+  .brand .brand-word {
     display: none;
   }
-  .brand-mark {
+  .brand .brand-mark {
     display: block;
     width: 28px;
     height: 28px;
@@ -1659,6 +1690,13 @@ a.mi:hover,
   .status-strip {
     grid-template-columns: 1fr 1fr;
   }
+  .month-box .bars .b:nth-child(-n + 7) {
+    display: none;
+  }
+  .detail-h .source-sep,
+  .detail-h .source-bit {
+    display: none;
+  }
   .status-strip > a + a {
     border-left: 0;
   }
@@ -1719,9 +1757,10 @@ a.mi:hover,
     position: sticky;
     bottom: 0;
     height: auto;
-    padding: 12px 16px calc(16px + env(safe-area-inset-bottom));
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
     background: var(--panel);
     border-radius: 0;
+    border-top: 1px solid var(--line);
   }
   .add-phone .add-f .btn.gold {
     width: 100%;
@@ -1833,7 +1872,7 @@ a.mi:hover,
 @media (max-width: 767px) and (max-height: 700px) {
   .si-caption,
   .si-phone .pin:nth-child(n + 2),
-  .si-phone .arc:nth-child(n + 2) {
+  .si-phone .arc {
     display: none;
   }
 }

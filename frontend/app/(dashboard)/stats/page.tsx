@@ -8,7 +8,7 @@ import {
   getMobileHomeAction,
   getStatsAction,
 } from "@/utils/actions"
-import { PIPELINE, axisMax, last12Months, pct, plural, sinceLabel } from "@/utils/format"
+import { PIPELINE, last12Months, pct, plural, sinceLabel } from "@/utils/format"
 import { JobStatus } from "@/utils/types"
 
 export const dynamic = "force-dynamic"
@@ -23,7 +23,8 @@ export default async function StatsPage() {
   const total = PIPELINE.reduce((sum, status) => sum + (stats[status] ?? 0), 0)
   const since = sinceLabel(meta.earliest)
   const months = last12Months(charts)
-  const peak = axisMax(Math.max(...months.map((month) => month.count), 0))
+  const monthMax = Math.max(...months.map((month) => month.count), 0)
+  const peak = Math.max(3, Math.ceil(monthMax / 3) * 3)
   const heard = (stats[JobStatus.Assessment] ?? 0) + (stats[JobStatus.Interview] ?? 0) + (stats[JobStatus.Offer] ?? 0) + (stats[JobStatus.Rejected] ?? 0)
   const interviews = stats[JobStatus.Interview] ?? 0
   const offers = stats[JobStatus.Offer] ?? 0

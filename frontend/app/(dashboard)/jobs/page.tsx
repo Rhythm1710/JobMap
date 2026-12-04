@@ -1,41 +1,43 @@
-import { Suspense } from "react"
-import JobsList from "@/components/JobsList"
-import SearchForm from "@/components/SearchForm"
-import GmailSyncPanel from "@/components/GmailSyncPanel"
-import { MobileJobs } from "@/components/mobile/MobileJobs"
-import {
-  dehydrate,
-  HydrationBoundary,
-  QueryClient,
-} from "@tanstack/react-query"
-import { getAllJobsAction, getJobFacetsAction } from "@/utils/actions"
-import { getGmailStatusAction } from "@/utils/gmail"
+import { JobsScreen } from "@/components/screens/jobs-screen"
+import { getAllJobsAction } from "@/utils/actions"
 
 export const dynamic = "force-dynamic"
 
-async function AllJobsPage() {
-  const queryClient = new QueryClient()
+export default async function AllJobsPage({
+  searchParams,
+}: {
+  searchParams: {
+    search?: string
+    jobStatus?: string
+    jobSource?: string
+    jobMode?: string
+    page?: string
+  }
+}) {
+  const search = searchParams.search || ""
+  const jobStatus = searchParams.jobStatus || "all"
+  const jobSource = searchParams.jobSource || "all"
+  const jobMode = searchParams.jobMode || "all"
+  const page = Math.max(1, Number(searchParams.page) || 1)
+  const data = await getAllJobsAction({
+    search,
+    jobStatus,
+    jobSource,
+    jobMode,
+    page,
+    limit: 10,
+  })
 
-  const [, gmailStatus, facets] = await Promise.all([
-    queryClient.prefetchQuery({
-      queryKey: ["jobs", "", "all", "all", 1],
-      queryFn: () => getAllJobsAction({}),
-    }),
-    getGmailStatusAction(),
-    getJobFacetsAction(),
-  ])
   return (
-    <HydrationBoundary state={dehydrate(queryClient)}>
-      <Suspense fallback={<h2 className="text-xl">Please wait...</h2>}>
-        <MobileJobs facets={facets} />
-        <div className="hidden md:block">
-          <GmailSyncPanel status={gmailStatus} />
-          <SearchForm />
-          <JobsList />
-        </div>
-      </Suspense>
-    </HydrationBoundary>
+    <JobsScreen
+      jobs={data.jobs}
+      count={data.count}
+      page={data.page}
+      totalPages={data.totalPages}
+      search={search}
+      jobStatus={jobStatus}
+      jobSource={jobSource}
+      jobMode={jobMode}
+    />
   )
 }
-
-export default AllJobsPage

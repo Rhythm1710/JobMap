@@ -22,8 +22,8 @@ const Providers = ({ children }: { children: React.ReactNode }) => {
 
   return (
     <ThemeProvider
-      attribute="class"
-      defaultTheme="system"
+      attribute="data-theme"
+      defaultTheme="dark"
       enableSystem
       disableTransitionOnChange
     >

@@ -3,7 +3,7 @@ import test from "node:test"
 import { isProtectedPath, safeCallbackPath } from "./authPaths.ts"
 
 test("protected paths match the routes Clerk protected", () => {
-  for (const path of ["/add-job", "/jobs", "/jobs/abc", "/stats"]) {
+  for (const path of ["/add-job", "/jobs", "/jobs/abc", "/stats", "/overview"]) {
     assert.equal(isProtectedPath(path), true, path)
   }
   for (const path of ["/", "/signin", "/api/auth/callback/google", "/api/gmail/callback"]) {

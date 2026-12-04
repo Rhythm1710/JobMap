@@ -1,16 +1,17 @@
-import CreateJobForm from "@/components/CreateJobForm"
-import {
-  dehydrate,
-  HydrationBoundary,
-  QueryClient,
-} from "@tanstack/react-query"
+import { AddJobForm } from "@/components/shell/add-job-form"
 
-function AddJobPage() {
-  const queryClient = new QueryClient()
+export default function AddJobPage() {
   return (
-    <HydrationBoundary state={dehydrate(queryClient)}>
-      <CreateJobForm />
-    </HydrationBoundary>
+    <div className="add-page">
+      <div className="modal-h desk-only">
+        <div>
+          <h1 style={{ fontSize: 16, fontWeight: 600, letterSpacing: "-0.015em" }}>Add job</h1>
+          <p className="hint" style={{ marginTop: 3 }}>
+            Track a role you applied to. Gmail import adds the rest.
+          </p>
+        </div>
+      </div>
+      <AddJobForm />
+    </div>
   )
 }
-export default AddJobPage

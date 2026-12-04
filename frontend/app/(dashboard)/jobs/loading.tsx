@@ -1,12 +1,9 @@
-import { Skeleton } from "@/components/ui/skeleton"
-
-function loading() {
+export default function Loading() {
   return (
-    <div className="p-8 grid sm:grid-cols-2 md:grid-cols-3  gap-4 rounded-lg border">
-      <Skeleton className="h-10" />
-      <Skeleton className="h-10 " />
-      <Skeleton className="h-10 " />
+    <div>
+      <div className="sk sk-line" style={{ width: 280, height: 32 }} />
+      <div className="sk sk-block" />
+      <div className="sk sk-block" />
     </div>
   )
 }
-export default loading

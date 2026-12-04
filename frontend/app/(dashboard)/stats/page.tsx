@@ -62,7 +62,8 @@ export default async function StatsPage() {
         <div className="card">
           <div className="card-h">
             <h2>Monthly applications</h2>
-            <span className="sub">Last 12 months</span>
+            <span className="sub desk-only">Last 12 months</span>
+            <span className="sub phone-only">Last 6 months</span>
           </div>
           <div className="month-box">
             <div className="y-axis num" aria-hidden="true">

@@ -10,6 +10,8 @@ export function jobsListPageQuery(current: QueryReader, page: number): string {
     jobSource: current.get("jobSource") || "",
     page: String(page),
   })
+  const jobMode = current.get("jobMode")
+  if (jobMode) params.set("jobMode", jobMode)
   return params.toString()
 }
 

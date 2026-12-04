@@ -65,6 +65,7 @@ type GetAllJobsActionTypes = {
   search?: string
   jobStatus?: string
   jobSource?: string
+  jobMode?: string
   page?: number
   limit?: number
 }
@@ -73,6 +74,7 @@ export async function getAllJobsAction({
   search,
   jobStatus,
   jobSource,
+  jobMode,
   page = 1,
   limit = 10,
 }: GetAllJobsActionTypes): Promise<{
@@ -106,6 +108,12 @@ export async function getAllJobsAction({
       whereClause = {
         ...whereClause,
         source: jobSource,
+      }
+    }
+    if (jobMode && jobMode !== "all") {
+      whereClause = {
+        ...whereClause,
+        mode: jobMode,
       }
     }
     const skip = (page - 1) * limit
@@ -211,8 +219,14 @@ export async function updateJobAction(
   }
 }
 
-export async function getStatsAction(): Promise<Record<JobStatus, number>> {
+export async function getStatsAction(options?: {
+  redirectOnError?: boolean
+}): Promise<Record<JobStatus, number>> {
   const userId = await authenticateAndRedirect()
+  const empty = Object.values(JobStatus).reduce((acc, status) => {
+    acc[status] = 0
+    return acc
+  }, {} as Record<JobStatus, number>)
   try {
     const stats = await prisma.job.groupBy({
       by: ["status"],
@@ -236,6 +250,7 @@ export async function getStatsAction(): Promise<Record<JobStatus, number>> {
     result[JobStatus.Rejected] += (counts.declined ?? 0) + (counts.decline ?? 0)
     return result
   } catch (error) {
+    if (options?.redirectOnError === false) return empty
     redirect("/jobs")
   }
 }
@@ -320,6 +335,40 @@ export async function getJobFacetsAction(): Promise<{
   } catch (error) {
     console.error(error)
     return { total: 0, interview: 0, offer: 0, applied: 0, gmail: 0 }
+  }
+}
+
+export async function getLibraryMetaAction(): Promise<{
+  sources: { manual: number; gmail: number; agent: number }
+  earliest: string | null
+}> {
+  const userId = await authenticateAndRedirect()
+  const empty = {
+    sources: { manual: 0, gmail: 0, agent: 0 },
+    earliest: null as string | null,
+  }
+  try {
+    const jobs = await prisma.job.findMany({
+      where: { clerkId: userId },
+      select: { source: true, appliedAt: true, createdAt: true },
+    })
+    const sources = { manual: 0, gmail: 0, agent: 0 }
+    let earliestMs: number | null = null
+    for (const job of jobs) {
+      if (job.source === "manual" || job.source === "gmail" || job.source === "agent") {
+        sources[job.source] += 1
+      }
+      const when = job.appliedAt ?? job.createdAt
+      const time = when.getTime()
+      if (earliestMs === null || time < earliestMs) earliestMs = time
+    }
+    return {
+      sources,
+      earliest: earliestMs === null ? null : new Date(earliestMs).toISOString(),
+    }
+  } catch (error) {
+    console.error(error)
+    return empty
   }
 }
 

@@ -1,28 +1,10 @@
-import EditJobForm from "@/components/EditJobForm"
-import { MobileJobDetail } from "@/components/mobile/MobileJobDetail"
+import { JobDetail } from "@/components/screens/job-detail"
 import { getSingleJobAction } from "@/utils/actions"
 
-import {
-  dehydrate,
-  HydrationBoundary,
-  QueryClient,
-} from "@tanstack/react-query"
+export const dynamic = "force-dynamic"
 
-async function JobDetailPage({ params }: { params: { id: string } }) {
-  const queryClient = new QueryClient()
-
-  await queryClient.prefetchQuery({
-    queryKey: ["job", params.id],
-    queryFn: () => getSingleJobAction(params.id),
-  })
-
-  return (
-    <HydrationBoundary state={dehydrate(queryClient)}>
-      <MobileJobDetail jobId={params.id} />
-      <div className="hidden md:block">
-        <EditJobForm jobId={params.id} />
-      </div>
-    </HydrationBoundary>
-  )
+export default async function JobDetailPage({ params }: { params: { id: string } }) {
+  const job = await getSingleJobAction(params.id)
+  if (!job) return null
+  return <JobDetail job={job} />
 }
-export default JobDetailPage
